@@ -22,9 +22,26 @@ public class TaskController {
 
     @PostMapping("/")
     public List<TaskModel> createTask(@RequestBody TaskModel newTask) {
-        tasks.add(new TaskModel(newTask.getId(), newTask.getTask(),newTask.getComplete()));
+        for (TaskModel task: tasks) {
+            if (task.getId().equals(newTask.getId())) {
+                return tasks;
+            }
+        }
+
+        tasks.add(new TaskModel(newTask.getId(),  newTask.getTask(),newTask.getComplete()));
         return tasks;
     }
 
+    @PutMapping("/{id}")
+    public List<TaskModel> updateTask(@PathVariable String id, @RequestBody TaskModel updatedTask) {
 
+        for(TaskModel task : tasks) {
+            if (task.getId().equals(id)) {
+                task.setTask(updatedTask.getTask());
+                task.setComplete(updatedTask.getComplete());
+            }
+            return tasks;
+        }
+        return null;
+    }
 }

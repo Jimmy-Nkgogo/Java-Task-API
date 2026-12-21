@@ -54,4 +54,13 @@ public class TaskController {
         }
         return null;
     }
+
+    @DeleteMapping("/{id}")
+    public List<TaskModel> deleteTask(@PathVariable String id) {
+
+        tasks.removeIf(taskModel -> taskModel.getId().equalsIgnoreCase(id));
+        return tasks;
+
+    }
+
 }

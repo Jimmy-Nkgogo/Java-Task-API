@@ -15,9 +15,19 @@ public class TaskController {
         tasks.add(new TaskModel("2","Brush Teeth",true));
     }
 
-    @GetMapping()
+    @GetMapping("/")
     public List<TaskModel> getAllTasks() {
         return tasks;
+    }
+
+    @GetMapping("/{id}")
+    public TaskModel getTask(@PathVariable String id) {
+        for (TaskModel task: tasks) {
+            if (task.getId().equals(id)) {
+                return  task;
+            }
+        }
+        return null;
     }
 
     @PostMapping("/")
